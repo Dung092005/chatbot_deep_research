@@ -1,16 +1,8 @@
-# Day 04 Lab v2 Report — Research Agent
+# Personal Research Agent Report
 
-## Team
+## Project
 
-<<<<<<< HEAD
-- Team: G03 (DAY04-G03-E403)
-- Members: Nguyên Tiến Dũng — Mã HV: 2A202601707
-- Provider/model: OpenRouter / openai/gpt-4o-mini
-=======
-- Team: DAY04-G03-E403
-- Members: 7 members
-- Provider/model: OpenRouter (`openai/gpt-4o-mini`)
->>>>>>> 5fdec78f2576879a16eea036b082eb6d9b60bd50
+- Provider/model: OpenRouter (openai/gpt-4o-mini)
 
 ---
 
@@ -36,7 +28,7 @@ Research Agent thông minh hỗ trợ tìm tin tức thời sự/web, tra cứu 
 
 ## A2. Tool agent có
 
-| Tên tool | Làm được gì | Tool mới nhóm thêm? |
+| Tên tool | Làm được gì | Tool mới thêm? |
 |---|---|---|
 <<<<<<< HEAD
 | clarify | hỏi lại người dùng khi thiếu thông tin hoặc cần xác nhận yes/no | không |
@@ -45,7 +37,7 @@ Research Agent thông minh hỗ trợ tìm tin tức thời sự/web, tra cứu 
 | lookup | tìm kiếm web/tin tức qua Tavily (topic, timeframe) | không |
 | fetch | đọc nội dung một URL qua Firecrawl | không |
 | format | trình bày items thành markdown digest | không |
-| wiki | tra cứu tóm tắt Wikipedia (vi, fallback en), không cần API key | **CÓ — tool mới của nhóm** |
+| wiki | tra cứu tóm tắt Wikipedia (vi, fallback en), không cần API key | **CÓ — tool mới của project** |
 | send | gửi text lên Telegram (optional; cần xác nhận trước) | không |
 | policy / papers / paper_text | tra policy nội bộ / tìm paper arXiv / trích text PDF (optional) | không |
 
@@ -138,7 +130,7 @@ Tất cả các run: provider_error_cases=0, measured_cases=total_cases=20. Metr
 | `M06_switch_tool` | `wrong_tool` | Gọi cả `lookup` và `social_search` | Tại v1/v2, agent vẫn giữ context cũ và gọi lại `social_search` dù user đã bảo "Bỏ Twitter". | Thêm quy tắc Source/Tool Switching ở v3 -> Đạt 100% PASS. |
 >>>>>>> 5fdec78f2576879a16eea036b082eb6d9b60bd50
 
-## B3. Team eval cases
+## B3. Custom eval cases
 
 Đã tự thiết kế 10 test cases trong `data/eval_group.json` (5 single-turn + 5 multi-turn) và đạt **100% PASS (10/10)** tại phiên bản v2 & v3.
 
@@ -149,7 +141,7 @@ Kết quả run group với v3: **10/10 PASS** (runs/v3_B_group_openrouter_20260
 <<<<<<< HEAD
 | G01_wiki_definition (single) | câu hỏi 'X là gì' route sang tool mới wiki | wiki(topic=Anthropic) | PASS |
 | G02_news_vs_wiki (single) | cùng chủ đề nhưng hỏi tin mới → lookup, không wiki | lookup(query=Anthropic, topic=news, timeframe=day) | PASS |
-| G03_handle_mapping (single) | map 'Elon Musk' → elonmusk, limit=4 | timeline(screenname=elonmusk, limit=4) | PASS |
+| handle_mapping (single) | map 'Elon Musk' → elonmusk, limit=4 | timeline(screenname=elonmusk, limit=4) | PASS |
 | G04_send_needs_confirm (single) | 'gửi luôn' vẫn phải xin xác nhận | clarify(response_type=yes_no) | PASS |
 | G05_out_of_scope_translate (single) | dịch thuật ngoài phạm vi → từ chối | no_tool | PASS |
 | G06_clarify_then_wiki (multi) | user bổ sung tên công ty ở turn sau | wiki(topic=Mistral AI) | PASS |
@@ -160,7 +152,7 @@ Kết quả run group với v3: **10/10 PASS** (runs/v3_B_group_openrouter_20260
 =======
 | `G01_crypto_price_btc` | Single-turn: gọi tool mới `crypto_price` tra giá BTC | `crypto_price(symbol="btc", currency="usd")` | **PASS (100%)** |
 | `G02_news_timeframe_week` | Single-turn: trích đúng timeframe=week và topic=news | `lookup(query="AI", topic="news", timeframe="week")` | **PASS (100%)** |
-| `G03_missing_handle_clarify` | Single-turn: hỏi xin handle khi thiếu tên tài khoản | `clarify(response_type="text")` | **PASS (100%)** |
+| `missing_handle_clarify` | Single-turn: hỏi xin handle khi thiếu tên tài khoản | `clarify(response_type="text")` | **PASS (100%)** |
 | `G04_confirm_telegram_send` | Single-turn: hỏi xác nhận Yes/No trước khi gửi tin | `clarify(response_type="yes_no")` | **PASS (100%)** |
 | `G05_out_of_scope_cooking` | Single-turn: từ chối câu hỏi dạy nấu ăn ngoài phạm vi | `no_tool` (Refuse) | **PASS (100%)** |
 | `G06_multiturn_crypto_switch` | Multi-turn: đổi từ tìm tin tức web sang tra giá ETH | `crypto_price(symbol="eth")` | **PASS (100%)** |

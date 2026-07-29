@@ -135,7 +135,7 @@ tools:
         text: {type: string, default: "", description: "Nội dung gửi đi"}
         confirmed: {type: boolean, default: false, description: "true chỉ khi người dùng đã xác nhận rõ ràng"}
 =======
-  # ---------------- Custom team tool ----------------
+  # ---------------- Custom project tool ----------------
   - name: crypto_price
     description: "Tra cứu giá tiền điện tử (Cryptocurrency) theo thời gian thực (BTC, ETH, SOL,...)."
     parameters:

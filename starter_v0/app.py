@@ -44,7 +44,7 @@ with st.sidebar:
             st.session_state.pop(key, None)
         st.rerun()
 
-st.title("🔎 Research Agent — Day04 G03")
+st.title("🔎 Personal Research Agent")
 st.caption("UI tái sử dụng `run_model_tool_loop` từ chat.py — cùng agent loop với CLI và eval.")
 
 tab_chat, tab_evidence, tab_compare = st.tabs(["💬 Chat", "📊 Evidence v0→v3", "⚖️ So sánh version"])
