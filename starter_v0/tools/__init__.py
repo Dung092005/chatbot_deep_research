@@ -5,30 +5,20 @@ from typing import Any
 
 import yaml
 
-# Folder names are intentionally vague to match the tool names students see.
-# The imported function names are the underlying implementations (unchanged).
 from .clarify.tool import ask_user
-from .papers.tool import arxiv_search
-from .paper_text.tool import get_arxiv_paper_text
-from .timeline.tool import get_user_tweets
+from .crypto_price.tool import get_crypto_price
 from .fetch.tool import read_url
 from .format.tool import render_digest
-from .policy.tool import search_company_policy
-from .social_search.tool import search_tweets
-from .send.tool import send_telegram
 from .lookup.tool import web_search
-<<<<<<< HEAD
+from .paper_text.tool import get_arxiv_paper_text
+from .papers.tool import arxiv_search
+from .policy.tool import search_company_policy
+from .send.tool import send_telegram
+from .social_search.tool import search_tweets
+from .timeline.tool import get_user_tweets
 from .wiki.tool import wiki_summary
-=======
-from .crypto_price.tool import get_crypto_price
->>>>>>> 5fdec78f2576879a16eea036b082eb6d9b60bd50
 
 
-# NOTE (starter_v0): tool names here are intentionally vague. These keys are the
-# names the model sees AND the names data/eval_base.json + data/eval_research_extension.json
-# match against. If a team renames a tool, it MUST stay in sync across ALL of:
-#   artifacts/tools.yaml  ->  this dict  ->  data/eval_base.json + data/eval_research_extension.json
-# Otherwise the eval raises "not declared in tools.yaml" or scores every call as a name mismatch .
 TOOL_FUNCTIONS = {
     "clarify": ask_user,
     "timeline": get_user_tweets,
@@ -36,20 +26,18 @@ TOOL_FUNCTIONS = {
     "lookup": web_search,
     "fetch": read_url,
     "format": render_digest,
+    "wiki": wiki_summary,
+    "crypto_price": get_crypto_price,
     "send": send_telegram,
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
-<<<<<<< HEAD
-    "wiki": wiki_summary,
-=======
-    "crypto_price": get_crypto_price,
->>>>>>> 5fdec78f2576879a16eea036b082eb6d9b60bd50
 }
 
 
 def load_tool_declarations(path: Path) -> list[dict[str, Any]]:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))["tools"]
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return data.get("tools", [])
 
 
 def to_openai_tools(declarations: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -61,4 +49,3 @@ def to_openai_tools(declarations: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "parameters": item.get("parameters", {"type": "object", "properties": {}}),
         },
     } for item in declarations]
-
